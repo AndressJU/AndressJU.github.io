@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#090a0f" />
+  <title data-i18n="meta.title">Andrés Jáuregui | Portafolio - Desarrollador Multiplataforma</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <style>
+    /* =========================================================
+       HERO CARD: ALINEACIÓN LIMPIA + EXPANSIÓN HACIA LA DERECHA
+    ========================================================= */
+    .bento-grid .hero-card {
+      display: grid !important;
+      grid-template-columns: 1.15fr 0.85fr !important;
+      align-items: center !important;
+      gap: 1.5rem !important;
+      overflow: visible !important; /* Permite que la ventana salga hacia la derecha */
+      position: relative;
+      z-index: 5;
+    }
+
+    .bento-grid .hero-card:hover {
+      z-index: 30; /* Se eleva sobre la tarjeta vecina al expandir */
+    }
+
+    .hero-left-content {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: left;
+      min-width: 0;
+    }
+
+    .hero-left-content h1 {
+      font-size: clamp(1.75rem, 2.5vw, 2.35rem);
+      line-height: 1.15;
+      margin: 0.65rem 0;
+    }
+
+    .hero-left-content .bio {
+      margin: 0;
+      max-width: 44ch;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-top: 0.5rem;
+    }
+
+    .hero-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.45rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      background: rgba(148, 163, 184, 0.08);
+      color: inherit;
+      font-family: inherit;
+    }
+
+    .hero-btn:hover {
+      border-color: #38bdf8;
+      background: rgba(56, 189, 248, 0.14);
+      transform: translateY(-1px);
+    }
+
+    .hero-btn-primary {
+      background: linear-gradient(135deg, #38bdf8, #818cf8);
+      color: #090a0f;
+      border: none;
+      font-weight: 600;
+    }
+
+    .hero-btn-primary:hover {
+      opacity: 0.92;
+      color: #090a0f;
+    }
+
+    /* Contenedor ancla en la columna derecha */
+    .ide-anchor {
+      position: relative;
+      height: 100%;
+      min-height: 225px;
+      width: 100%;
+      bottom: 10px;
+    }
+
+    /* Ventana anclada a la IZQUIERDA (left: 0) para crecer hacia la DERECHA */
+    .ide-window {
+      position: absolute;
+      top: 0;
+      left: 0;
+      height: 100%;
+      width: 100%;
+      background: #12141a;
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 14px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+      transition:
+        width 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.42s ease,
+        border-color 0.3s ease;
+      overflow: hidden;
+    }
+
+    /* EXPANSIÓN HACIA LA DERECHA AL PASAR EL RATÓN */
+    .ide-window:hover {
+      width: 610px;
+      max-width: 78vw;
+      border-color: rgba(56, 189, 248, 0.5);
+      box-shadow: 16px 20px 50px rgba(0, 0, 0, 0.72);
+    }
+
+    body.light-theme .ide-window {
+      background: #f8fafc;
+      border-color: rgba(15, 23, 42, 0.14);
+      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.08);
+    }
+
+    body.light-theme .ide-window:hover {
+      border-color: rgba(2, 132, 199, 0.5);
+      box-shadow: 14px 18px 42px rgba(15, 23, 42, 0.18);
+    }
+
+    .ide-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.55rem 0.85rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      flex-shrink: 0;
+    }
+
+    body.light-theme .ide-topbar {
+      border-bottom-color: rgba(15, 23, 42, 0.08);
+    }
+
+    .ide-dots {
+      display: flex;
+      gap: 6px;
+    }
+
+    .ide-dots span {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+    }
+
+    .ide-dot-red { background: #ff5f56; }
+    .ide-dot-yellow { background: #ffbd2e; }
+    .ide-dot-green { background: #27c93f; }
+
+    .ide-filename {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: #94a3b8;
+    }
+
+    body.light-theme .ide-filename {
+      color: #475569;
+    }
+
+    .ide-badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.65rem;
+      font-weight: 700;
+      padding: 0.14rem 0.45rem;
+      border-radius: 5px;
+      background: rgba(129, 140, 248, 0.18);
+      color: #a5b4fc;
+    }
+
+    body.light-theme .ide-badge {
+      background: rgba(79, 70, 229, 0.12);
+      color: #4f46e5;
+    }
+
+    .ide-body {
+      display: flex;
+      flex: 1;
+      padding: 0.6rem 0;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.73rem;
+      line-height: 1.55;
+      overflow: hidden;
+    }
+
+    .ide-window:hover .ide-body {
+      overflow-x: auto;
+    }
+
+    .ide-gutter {
+      display: flex;
+      flex-direction: column;
+      padding: 0 0.65rem;
+      text-align: right;
+      color: #475569;
+      user-select: none;
+      border-right: 1px solid rgba(255, 255, 255, 0.07);
+      flex-shrink: 0;
+    }
+
+    body.light-theme .ide-gutter {
+      color: #94a3b8;
+      border-right-color: rgba(15, 23, 42, 0.08);
+    }
+
+    .ide-code {
+      padding: 0 0.85rem;
+      white-space: pre;
+      color: #cbd5e1;
+      flex: 1;
+    }
+
+    body.light-theme .ide-code {
+      color: #334155;
+    }
+
+    /* Sintaxis Kotlin */
+    .tok-kw { color: #c084fc; font-weight: 600; }
+    .tok-type { color: #38bdf8; font-weight: 600; }
+    .tok-prop { color: #94a3b8; }
+    .tok-str { color: #34d399; }
+    .tok-fn { color: #60a5fa; }
+    .tok-comment { color: #64748b; font-style: italic; }
+
+    body.light-theme .tok-kw { color: #7c3aed; }
+    body.light-theme .tok-type { color: #0284c7; }
+    body.light-theme .tok-str { color: #059669; }
+    body.light-theme .tok-fn { color: #2563eb; }
+
+    @media (max-width: 960px) {
+      .bento-grid .hero-card {
+        grid-template-columns: 1fr !important;
+        overflow: hidden !important;
+      }
+      .ide-anchor {
+        min-height: auto;
+      }
+      .ide-window {
+        position: relative;
+        width: 100%;
+      }
+      .ide-window:hover {
+        width: 100%;
+        max-width: 100%;
+        box-shadow: none;
+      }
+      .ide-body {
+        overflow-x: auto;
+      }
+    }
+  </style>
+</head>
+<body class="dark-theme">
+  <div class="viewport-shell">
+    <!-- BARRA SUPERIOR -->
+    <header class="top-bar">
+      <div class="top-left-group">
+        <div class="avatar-status-wrap">
+          <img
+            src="assets/img/avatar.png"
+            alt="Andrés"
+            class="top-avatar"
+            onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 80 80%22><rect width=%2280%22 height=%2280%22 fill=%22%23161b26%22/><text x=%2250%25%22 y=%2254%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23f8fafc%22 font-family=%22sans-serif%22 font-weight=%22700%22 font-size=%2228%22>AJ</text></svg>'"
+          />
+          <span class="avatar-online-dot" title="Disponible"></span>
+        </div>
+
+        <div class="lang-segmented" role="group" aria-label="Selector de idioma">
+          <button type="button" class="lang-seg-btn" data-lang="en">EN</button>
+          <button type="button" class="lang-seg-btn active" data-lang="es">ES</button>
+        </div>
+      </div>
+
+      <div class="top-right-group">
+        <div class="live-clock-pill" aria-live="polite">
+          <svg class="clock-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" />
+            <polyline points="12 7 12 12 15.5 14" />
+          </svg>
+          <span id="liveDate">Dec 15, 2026</span>
+          <span class="clock-sep">•</span>
+          <span id="liveTime">19:32:00</span>
+        </div>
+
+        <div class="theme-switch-group">
+          <span id="themeTextLabel" class="theme-text-label">Dark</span>
+          <button
+            type="button"
+            id="themeToggle"
+            class="theme-switch"
+            role="switch"
+            aria-checked="true"
+            aria-label="Cambiar entre modo oscuro y claro"
+          >
+            <span class="theme-switch-thumb"></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- GRID BENTO SIN SCROLL EN DESKTOP -->
+    <main class="bento-grid">
+      <!-- FILA 1, IZQUIERDA (2 COLUMNAS): HERO ALINEADO + VENTANA QUE SE EXPANDE A LA DERECHA -->
+      <section class="bento-card hero-card">
+        <div class="hero-left-content">
+         
+          <h1 data-i18n-html="hero.title">
+            Andres Jauregui<br />
+            <span class="gradient-text">Software Developer</span>
+          </h1>
+
+          <p class="bio" data-i18n-html="hero.bio">
+            Desarrollador de software multiplataforma.
+             Construyo soluciones móviles, de escritorio y web con código
+              limpio, escalable y orientado a resultados.
+            
+          </p>
+
+          <div class="hero-actions">
+            <button type="button" class="hero-btn hero-btn-primary" id="heroCopyEmailBtn">
+              <span id="heroEmailLabel" data-i18n="hero.ctaContact">Copiar Email</span>
+            </button>
+            <a class="hero-btn" href="https://github.com/AndressJU" target="_blank" rel="noopener">
+              GitHub ↗
+            </a>
+          </div>
+        </div>
+
+        <!-- VENTANA DE CÓDIGO QUE SE EXPANDE HACIA LA DERECHA -->
+        <div class="ide-anchor">
+          <div class="ide-window" aria-label="Perfil técnico en Kotlin">
+            <div class="ide-topbar">
+              <div class="ide-dots">
+                <span class="ide-dot-red"></span>
+                <span class="ide-dot-yellow"></span>
+                <span class="ide-dot-green"></span>
+              </div>
+              <span class="ide-filename">Andres.kt</span>
+              <span class="ide-badge">KT</span>
+            </div>
+
+            <div class="ide-body">
+              <div class="ide-gutter" aria-hidden="true">
+                <span>01</span>
+                <span>02</span>
+                <span>03</span>
+                <span>04</span>
+                <span>05</span>
+                <span>06</span>
+                <span>07</span>
+                <span>08</span>
+                <span>09</span>
+                <span>10</span>
+              </div>
+
+              <div class="ide-code"><span class="tok-kw">data class</span> <span class="tok-type">Developer</span>(
+    <span class="tok-kw">val</span> <span class="tok-prop">name</span>: <span class="tok-type">String</span> = <span class="tok-str">"Andres Jauregui"</span>,
+    <span class="tok-kw">val</span> <span class="tok-prop">degree</span>: <span class="tok-type">String</span> = <span class="tok-str">"2º DAM · Multiplatform App Dev"</span>,
+    <span class="tok-kw">val</span> <span class="tok-prop">coreStack</span>: <span class="tok-type">List</span>&lt;<span class="tok-type">String</span>&gt; = <span class="tok-fn">listOf</span>(<span class="tok-str">"Kotlin"</span>, <span class="tok-str">"Java"</span>, <span class="tok-str">"C# WPF"</span>, <span class="tok-str">"SQL"</span>),
+    <span class="tok-kw">val</span> <span class="tok-prop">cloudAndOps</span>: <span class="tok-type">List</span>&lt;<span class="tok-type">String</span>&gt; = <span class="tok-fn">listOf</span>(<span class="tok-str">"Docker"</span>, <span class="tok-str">"AWS (EC2/S3)"</span>, <span class="tok-str">"Linux / NixOS"</span>),
+    <span class="tok-kw">val</span> <span class="tok-prop">projects</span>: <span class="tok-type">List</span>&lt;<span class="tok-type">String</span>&gt; = <span class="tok-fn">listOf</span>(<span class="tok-str">"WORMIE Desktop"</span>, <span class="tok-str">"Urrecolor Web"</span>),
+    <span class="tok-kw">val</span> <span class="tok-prop">erp</span>: <span class="tok-type">String</span> = <span class="tok-str">"Odoo (Python/PostgreSQL)"</span>,
+    <span class="tok-kw">val</span> <span class="tok-prop">city</span>: <span class="tok-type">String</span> = <span class="tok-str">"Paterna, Valencia"</span>,
+    <span class="tok-kw">val</span> <span class="tok-prop">availableForFCT</span>: <span class="tok-type">Boolean</span> = <span class="tok-kw">true</span> <span class="tok-comment">// Ready for internship</span>
+)</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FILA 1, DERECHA (1 COLUMNA): STACK TÉCNICO -->
+      <section class="bento-card tech-card">
+        <div class="card-title" data-i18n="tech.title">⚡ Stack Técnico</div>
+        <div class="tech-pills">
+          <span class="pill">Kotlin</span>
+          <span class="pill">Java</span>
+          <span class="pill">C# / WPF</span>
+          <span class="pill">Android</span>
+          <span class="pill">MySQL</span>
+          <span class="pill">Git / GitHub</span>
+          <span class="pill">HTML &amp; CSS</span>
+        </div>
+      </section>
+
+      <!-- FILA 2, IZQUIERDA (1 COLUMNA): UBICACIÓN ACTUAL -->
+      <section class="bento-card location-card" id="locationCard">
+        <div class="location-header">
+          <div>
+            <h2 class="location-title" data-i18n="location.label">Ubicación actual</h2>
+            <p class="location-city" data-i18n="location.city">Valencia, España</p>
+          </div>
+          <span class="location-beacon" aria-hidden="true">
+            <span class="location-beacon-core"></span>
+          </span>
+        </div>
+
+        <div class="map-stage" id="mapStage">
+          <canvas id="locationMapCanvas" aria-label="Mapa de puntos interactivo centrado en Valencia, España"></canvas>
+          <div class="location-tooltip" id="locationTooltip" data-i18n="location.pin">
+            Valencia, España
+          </div>
+        </div>
+      </section>
+
+      <!-- FILA 2, DERECHA (2 COLUMNAS): DOCUMENTOS Y DESCARGAS -->
+      <section class="bento-card docs-card">
+        <div class="docs-header">
+          <div>
+            <h2 class="docs-title" data-i18n="docs.title">Documentos y Descargas</h2>
+            <p class="docs-subtitle" data-i18n="docs.subtitle">Accede a mi currículum y recursos profesionales</p>
+          </div>
+          <span class="docs-count-badge" data-i18n="docs.count">2 Archivos</span>
+        </div>
+
+        <div class="docs-grid">
+          <!-- DOCUMENTO 1: CV ESPAÑOL -->
+          <div class="doc-item">
+            <a class="doc-main-link" href="AndresJauregui_CV_ES.pdf" target="_blank" rel="noopener" title="Ver CV en Español">
+              <span class="doc-icon-box doc-red" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                  <polyline points="14 2 14 8 20 8" />
+                  <line x1="16" y1="13" x2="8" y2="13" />
+                  <line x1="16" y1="17" x2="8" y2="17" />
+                </svg>
+              </span>
+              <span class="doc-meta">
+                <span class="doc-name" data-i18n="docs.cvEs.title">CV (Formato Español)</span>
+                <span class="doc-info" data-i18n="docs.cvEs.meta">PDF · Español</span>
+              </span>
+            </a>
+
+            <a
+              class="doc-download-btn"
+              href="AndresJauregui_CV_ES.pdf"
+              download="AndresJauregui_CV_ES.pdf"
+              aria-label="Descargar CV en Español"
+              title="Descargar PDF"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="7 10 12 15 17 10" />
+                <line x1="12" y1="15" x2="12" y2="3" />
+              </svg>
+            </a>
+          </div>
+
+          <!-- DOCUMENTO 2: CV INGLÉS -->
+          <div class="doc-item">
+            <a class="doc-main-link" href="AndresJauregui_CV_EN.pdf" target="_blank" rel="noopener" title="View English CV">
+              <span class="doc-icon-box doc-blue" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                  <polyline points="14 2 14 8 20 8" />
+                  <line x1="16" y1="13" x2="8" y2="13" />
+                  <line x1="16" y1="17" x2="8" y2="17" />
+                </svg>
+              </span>
+              <span class="doc-meta">
+                <span class="doc-name" data-i18n="docs.cvEn.title">CV (English Version)</span>
+                <span class="doc-info" data-i18n="docs.cvEn.meta">PDF · English</span>
+              </span>
+            </a>
+
+            <a
+              class="doc-download-btn"
+              href="AndresJauregui_CV_EN.pdf"
+              download="AndresJauregui_CV_EN.pdf"
+              aria-label="Download English CV"
+              title="Download PDF"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="7 10 12 15 17 10" />
+                <line x1="12" y1="15" x2="12" y2="3" />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER INFERIOR -->
+    <footer class="bottom-footer">
+      <div class="footer-spacer" aria-hidden="true"></div>
+
+      <nav class="footer-links" aria-label="Enlaces de contacto">
+        <button type="button" class="footer-link-btn" id="copyEmailFooterBtn" title="Copiar email">
+          <span id="footerEmailLabel" data-i18n="footer.email">Email</span>
+        </button>
+        <span class="footer-divider" aria-hidden="true">|</span>
+        <a
+          class="footer-link"
+          href="https://linkedin.com/in/andres-jauregui-b47312303"
+          target="_blank"
+          rel="noopener"
+        >
+          LinkedIn
+        </a>
+        <span class="footer-divider" aria-hidden="true">|</span>
+        <a
+          class="footer-link"
+          href="https://github.com/AndressJU"
+          target="_blank"
+          rel="noopener"
+        >
+          Github
+        </a>
+      </nav>
+
+      <div class="footer-views-wrap">
+        <div class="views-pill" title="Visitas únicas al portafolio">
+          <svg class="views-eye-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z" />
+            <circle cx="12" cy="12" r="3" />
+          </svg>
+          <span id="viewsCount" class="views-number">--</span>
+          <span class="views-label" data-i18n="footer.views">views</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/map-dots.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
